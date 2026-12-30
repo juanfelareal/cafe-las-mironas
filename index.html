@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<title>Una carta para Juli</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#1d5a66">
+<meta property="og:title" content="Te llegó una carta">
+<meta property="og:description" content="El cartero pasó por el Café Las Mironas.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://juanfelareal.github.io/cafe-las-mironas/">
+<meta property="og:image" content="https://juanfelareal.github.io/cafe-las-mironas/sobre.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Kalam:wght@300;400&family=Special+Elite&display=swap">
+<style>
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%;margin:0}
+body{color-scheme:light;background:#1d5a66;color:#22303f;font:300 19px/32px Kalam,"Comic Sans MS",cursive;overflow:hidden}
+button{font:400 18px/1.3 Kalam,cursive;color:inherit;cursor:pointer;border:0;background:none;padding:0;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid #ffd15c;outline-offset:4px;border-radius:8px}
+.scene{position:fixed;inset:0;transition:opacity .7s}
+.scene.off{opacity:0;pointer-events:none}
+#street>svg{width:100%;height:100%;display:block}
+.pill{min-height:48px;padding:10px 24px;border-radius:30px;background:#fffaf0;color:#22303f;box-shadow:0 4px 0 #0003}
+#say{position:absolute;left:50%;bottom:max(20px,env(safe-area-inset-bottom));transform:translateX(-50%);width:max-content;max-width:calc(100vw - 32px)}
+#say:disabled{background:none;box-shadow:none;color:#fff;cursor:default}
+#box.ready{cursor:pointer;animation:wig 2.2s 1s infinite;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes wig{0%,24%,100%{rotate:0deg}4%,12%,20%{rotate:-3deg}8%,16%{rotate:3deg}}
+#flag{transform-box:fill-box;transform-origin:50% 100%;rotate:90deg;transition:rotate .5s cubic-bezier(.3,1.8,.6,1)}
+#flag.up{rotate:0deg}
+
+#river{overflow:hidden;background:linear-gradient(#2b7580,#174a57)}
+#river svg{position:absolute;overflow:visible}
+.leaf{animation:drift linear infinite}
+@keyframes drift{from{transform:translateY(-15vh) rotate(0)}to{transform:translateY(115vh) rotate(200deg)}}
+#fish{width:150px;right:4vw;bottom:9vh;animation:swim 5s ease-in-out infinite alternate}
+@keyframes swim{from{transform:translate(0,14px) rotate(68deg)}to{transform:translate(-10px,-22px) rotate(76deg)}}
+
+#desk{display:grid;place-items:center;perspective:1500px;overflow:hidden}
+#env{position:relative;width:min(88vw,580px,95vh);aspect-ratio:1.5;transform-style:preserve-3d}
+.face{position:absolute;inset:0;border-radius:6px;box-shadow:0 18px 30px #0005}
+#front{width:100%;height:100%;background:#fdf3e3;text-align:left;display:block;container-type:inline-size}
+#front::before{content:"";position:absolute;inset:0;border-radius:6px;padding:2.4%;background:repeating-linear-gradient(-45deg,#e4573d 0 16px,#fdf3e3 16px 30px,#2f6f9f 30px 46px,#fdf3e3 46px 60px);-webkit-mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+#front b{position:absolute;left:27%;top:47%;font:600 17cqw/1 Caveat,cursive;color:#1f3f74;rotate:-3deg}
+#stamp{position:absolute;right:6%;top:8.5%;width:21%;rotate:2deg}
+#mark{position:absolute;right:19%;top:7%;width:33%;rotate:-9deg}
+#back .in{position:absolute;inset:0;border-radius:6px;background:#e4573d}
+#slip{position:absolute;left:4%;right:4%;top:6%;bottom:5%;background:#fffdf6 linear-gradient(#0000 92%,#0001);border-radius:3px;box-shadow:0 0 6px #0003}
+#back>svg{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 -1px 2px #0003)}
+#flap{position:absolute;left:0;right:0;top:0;height:62%;transform-origin:50% 0;transform-style:preserve-3d;z-index:3}
+#flap>svg{position:absolute;inset:0;width:100%;height:100%;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+#flap>.lin{transform:rotateX(180deg)}
+#seal{position:absolute;left:50%;top:60%;width:22%;aspect-ratio:1;translate:-50% -50%;z-index:4;border-radius:50%}
+#seal svg{width:100%;height:100%;overflow:visible;display:block}
+#seal g{transition:transform .35s cubic-bezier(.2,1.5,.5,1)}
+#seal.broken .l{transform:translate(-7px,2px) rotate(-7deg)}
+#seal.broken .r{transform:translate(7px,-1px) rotate(6deg)}
+#tip{position:absolute;left:16px;right:16px;bottom:max(6vh,24px);text-align:center;color:#fff;font-size:20px;pointer-events:none}
+
+#fold{position:absolute;width:min(81vw,534px,87vh);aspect-ratio:1.68;transform-style:preserve-3d}
+#fold div{position:absolute;inset:0;background:#fffdf6 repeating-linear-gradient(#0000 0 31px,#bcd3e6 31px 32px);box-shadow:0 2px 14px #0002}
+#fold .t{top:-100%;bottom:100%;transform-origin:50% 100%}
+#fold .b{transform-origin:50% 0;top:100%;bottom:-100%}
+
+#read{overflow-y:auto;padding:max(28px,5vh) 14px 60px;scroll-behavior:auto}
+.sheet{position:relative;max-width:700px;margin:0 auto 34px;padding:64px clamp(20px,7vw,64px) 64px clamp(38px,10vw,88px);color:#1c376b;border-radius:3px;box-shadow:0 14px 28px #0004;
+background:linear-gradient(90deg,#0000 calc(clamp(38px,10vw,88px) - 13px),#ee9c8f 0 calc(clamp(38px,10vw,88px) - 12px),#0000 0),linear-gradient(#0000 calc(33.3% - 12px),#0000000f 33.3%,#fff 0,#0000 calc(33.3% + 14px),#0000 calc(66.6% - 12px),#0000000f 66.6%,#fff 0,#0000 calc(66.6% + 14px)),repeating-linear-gradient(#0000 0 31px,#d3e1ec 31px 32px),#fffdf6}
+.sheet p{font:400 17px/32px "Special Elite","Courier New",monospace;position:relative;top:3px;margin:0 0 32px;overflow-wrap:break-word}
+.sheet p:last-child{margin:0}
+#keep{display:block;margin:8px auto 0}
+@media(max-width:480px){body{font-size:18px}.sheet p{font-size:16px}#fish{width:100px}}
+@media(prefers-reduced-motion:reduce){.leaf,#fish,#box.ready{animation:none!important}}
+</style></head><body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="salmon" viewBox="0 0 200 90"><path d="M150 45 192 14q-8 31 0 62Z" fill="#c9442f"/><path d="M80 16q22-20 42-12l-6 18ZM92 72l22 16 6-20Z" fill="#c9442f"/><path d="M6 48Q40 8 96 14q42 6 66 31-26 28-68 32Q38 80 6 48Z" fill="#f47e62"/><path d="M10 51q34 18 82 14 40-4 70-20-26 28-68 32Q38 80 10 51Z" fill="#ffd0bd"/><path d="M46 22q14 24 2 50" fill="none" stroke="#c9442f" stroke-width="3"/><circle cx="30" cy="42" r="4.500" fill="#22303f"/><g fill="#c9442f"><circle cx="70" cy="28" r="3"/><circle cx="88" cy="34" r="3"/><circle cx="104" cy="26" r="3"/><circle cx="122" cy="36" r="3"/></g></symbol>
+<symbol id="leaf" viewBox="0 0 60 90"><path d="M30 4Q62 34 30 74-2 34 30 4Z" fill="currentColor"/><path d="M30 4Q62 34 30 74Z" fill="#0002"/><path d="M30 14v74M30 34l10-9M30 48l12-11M30 34 20 25M30 48 18 37" stroke="#0004" stroke-width="2" fill="none"/></symbol>
+</defs></svg>
+
+<div id="river" class="scene" aria-hidden="true"><svg id="fish"><use href="#salmon"/></svg></div>
+
+<main id="read" class="scene off" hidden tabindex="-1" aria-label="La carta">
+<article class="sheet">
+<p>Para leer en voz alta y despacio. Con cariño, para Juli.</p>
+<p>Como no sé por dónde empezar, lo haré contándote una historia.</p>
+<p>Cuando yo estaba chiquito, vivía enamorado de Catalina, para mí era la mujer más linda que estudiaba en el colegio San Pedro Claver. Para mi fortuna, Catalina me paraba bolas, ella también se sonrojaba cuando me hablaba, también se intimidaba cuando los compañeritos nos hacían bullying y también me perseguía de primero a mí cuando jugábamos policías y ladrones. Un día pensé: ¿Y si le digo a Catalina que seamos novios? Todo hacía sentido, estábamos enamorados mutuamente, nada podía salir mal.</p>
+<p>Catalina tenía una mejor amiga, Alejandra. Y yo tenía un mejor amigo, Sebastián. Lo mejor de la historia era que Alejandra también le paraba bolas a Sebastián, también se sonrojaba cuando mi amigo le hablaba, también se intimidaba cuando les hacíamos bullying y ella lo perseguía a él de primero cuando jugábamos policías y ladrones.</p>
+<p>Para decirle a Catalina que fuéramos novios yo necesitaba un cómplice, porque a mí eso de las palabras nunca se me había dado, brillaba por mi timidez. Entonces un día me animé y en vez de decirle algo a Catalina, le dije algo a Sebastián.</p>
+<p>¿Y si les pedimos el cuadre al mismo tiempo en un descanso? Usted a Alejandra y yo a Catalina.</p>
+<p>Sebastián nunca me ha dicho que no a un plan, de hecho, hoy en día todavía somos amigos y todavía me dice que sí a todo. Ese día me dijo que sí, que de una. Que le encantaba la idea.</p>
+<p>Que sea el martes, en el último descanso del día, por si algo sale mal irnos para la casa como si nada, me dijo.</p>
+<p>Ese fin de semana yo no tenía cabeza para nada, se me ocurrían mil maneras de decirle a Catalina que me gustaba, pero ninguna me convencía.</p>
+<p>¿Te quieres cuadrar conmigo? ... Neh, muy seco.<br>¿Quieres ser mi novia? ... Juepucha, suena como a novela mexicana.<br>¿Y si nos cuadramos? ... Suena como a quien no quiere la cosa.<br>Ya sé, le llevo un regalo, la miro a los ojos, le doy un beso y le digo que me gusta, que seamos novios para siempre. ... Jueputa, qué pena hacer eso.</p>
+<p>El lunes Sebastián me preguntó, ¿está listo? Y yo sin titubear, pero sabiendo que aún no había encontrado la mejor manera de hacerlo, dije que sí, que estaba súper listo, que yo había nacido para ser el novio de Catalina. ¿Y usted está listo? Sí, claro, ya lo ensayé y todo frente al espejo, yo sé que las dos nos van a decir que sí.</p>
+<p>Llegó el martes, en el primer descanso jugamos policías y ladrones, obvio para este punto ya debes saber a quién persiguió Catalina y a quién persiguió Alejandra. Era un ritual, como tomarse el café por las mañanas.</p>
+<p>En el segundo descanso de la mañana jugamos 'la lleva' (ustedes los paisas le dicen chucha cogida, qué nombre más horrible, por cierto). Y claro, yo perseguí a Catalina, Sebastián a Alejandra.</p>
+<p>Nos fuimos a almorzar, ese día no pude comer nada, yo sabía que estaba a pocas horas de pedirle el cuadre a Catalina.</p>
+<p>En el último descanso, a las 3:15 p. m., nos cruzamos miradas con Sebastián, nuestro plan por fin estaba en marcha.</p>
+<p>¿Les dice usted o les digo yo que nos veamos en la casita de muñecas de arriba?</p>
+<p>Yo les digo, dijo Sebastián.</p>
+<p>Listo, vaya dígales, yo voy yendo.</p>
+<p>Yo salí corriendo y llegué a la casita de muñecas, sudado, con los cachetes colorados y con la camiseta vuelta nada, como siempre, por correr todo el bendito día. Me miré al espejo y dije 'Vida hijueputa, ¿yo qué estoy haciendo? ¡No sé ni qué decirle a Catalina!'</p>
+<p>Algo se me ocurrirá, pensé.</p>
+<p>A los dos minutos llegó Sebastián, corriendo, sudado, con los cachetes colorados dijo '¡Ya vienen subiendo, ya les dije!'</p>
+<p class="big">¡¡JUEPUTA, LLEGÓ EL MOMENTO, QUÉ LE VAS A DECIR A CATALINA!!</p>
+<p>Y a este punto es al que quería llegar. Llevo varios días igual que ese día, sin saber qué decirle a Catalina, pero esta vez a Juliana. No enamorado de Juliana como lo estuve de Catalina, pero sí con un amor desbordado por su escritura, por su forma de ser, por su belleza, por su particular forma de ver la vida desde la pausa.</p>
+<p>Desde que supe que escribir la carta era un ejercicio aleatorio, estaba completamente convencido que me tocaría Juliana, como cuando salía corriendo en mi rol de ladrón, sabiendo que detrás mío iba a venir Catalina persiguiéndome. De hecho dije, voy a sortearlo de último, de esa forma reduzco las posibilidades de tener que escribirle a quien me enseñó a escribir.</p>
+<p>Aun así, intentando desafiar al destino, no lo logré y aquí estoy.</p>
+<p>Me siento como cuando me miré al espejo ese día de la historia con Catalina, no tengo ni idea por dónde empezar.</p>
+<p>Podría quedarme horas escribiéndote sobre lo bonito que ha sido aprender de ti el significado de: pausa. En un ritmo de vida que yo mismo me inventé, lo más valioso terminó siendo la inmediatez y la velocidad. ¿Para qué correr tanto? ¿De quién es que estoy corriendo? ¿Cuál es el verraco afán? Todo eso me lo pregunto cuando te escucho a ti elogiándola a ella.</p>
+<p>O también podría dedicarme en esta carta a decirte lo que las Mironas te repetimos siempre, que has creado algo mágico, que esto no es un club de escritura como tú lo nombras, realmente esto es un Salmón en medio de un río lleno de hojas secas. Cuando el mundo insiste en conectarnos, cuando el mundo insiste en la inmediatez, cuando el mundo insiste en que lo normal es ir a toda mierda, tú no. Tú insistes en parar, insistes en escribir, insistes en la presencialidad, insistes en bordar, en hacer collages, pintar una botella, hacer una carta, un decreto, insistes e insistes en que la vida es esto y no lo otro.</p>
+<p>Desde que te conocí, me he llenado de este tipo de preguntas:<br>¿Desde cuándo el tímido escribe y le gusta hablar con la gente?<br>¿Cómo así que saco tiempo para desconectarme y escribir?<br>¿Es real que estás bajando desde Guarne a encontrarte con un montón de desconocidas en un restaurante?<br>¿En serio es necesario que Juliana me escriba todos los días por WhatsApp con un problema distinto de Estruendo? (mentiras, esta es molestando).</p>
+<p>Pero al final, entre tantas opciones de lo que puedo hacer en esta carta, prefiero la de agradecerte.</p>
+<p>Agradecerte por tu generosidad de compartir con el mundo el don que tienes, que has cultivado por tantos años y que lo pones al servicio de otros. Más allá de la escritura, para mí tu don es el de unir. Unir un montón de gente que de otra forma jamás se hubiera encontrado, unir palabras que uno pensaría que no estarían en un mismo renglón, unir historias, unirnos a todos.</p>
+<p>Cuando llegó Catalina, yo me paralicé, Juliana.</p>
+<p>Mi amigo Sebastián se cuadró con Alejandra, yo por el contrario nunca supe qué decirle a Catalina. Cuando ella llegó me preguntó que qué era lo tan importante que tenía por decirle que la había hecho ir desde el primer piso al último ya en el último minuto del descanso. A mí no se me ocurrió nada inteligente. Lo único que se me ocurrió fue decir que Sebastián estaba loco y se había inventado eso, que yo no tenía nada por decir.</p>
+<p>Como te dije arriba, las palabras nunca fueron lo mío. Pero este año decidí que eso nunca más sería una verdad en mi vida.</p>
+<p>Siempre quise escribir y tú me regalaste eso.</p>
+<p>Me regalaste la posibilidad de estar un diciembre escribiéndote una carta.</p>
+<p>Entonces, gracias.</p>
+<p>Gracias por invitarme a parar este año en tantas ocasiones,<br>Gracias por regañarme cuando no pongo la cámara,<br>Gracias por insistirme en que saque tiempo para mí,<br>Gracias por quererme mostrar lo verdaderamente importante en la vida,<br>Gracias por ser mi maestra escritora,<br>Gracias por inspirarme a vivir una vida en calma.</p>
+<p>Y por último y para cerrar esta hermosa carta, solo deseo que brilles en el 2027. Que seas tan feliz que no lo puedas creer, que creas que estás soñando, que tengas un amor (o muchos) muy bonitos, que rumbees, que vivas, que bailes hasta el amanecer (si es que el sueño te deja), que te puedas tomar tu Aperol en el Mediterráneo y que la vida te premie por todo lo que nos das a nosotras, tus mironas.</p>
+<p>Te he aprendido a amar este año,</p>
+<p>Con cariño, Juanfe</p>
+</article>
+<button id="keep" class="pill">Guardar la carta en el sobre</button>
+</main>
+
+<section id="desk" class="scene off" aria-label="El sobre" hidden>
+<div id="env">
+<button id="front" class="face" aria-label="Sobre para Juli. Voltearlo">
+<b>Para Juli</b>
+<svg id="stamp" viewBox="0 0 100 124"><rect x="4" y="4" width="92" height="116" fill="#fff" stroke="#fdf3e3" stroke-width="7" stroke-dasharray="0 9.500" stroke-linecap="round"/><rect x="11" y="11" width="78" height="102" fill="#2b7580"/><path d="M11 84q20-10 39 0t39 0v29H11Z" fill="#174a57"/><g color="#e2a13b"><use href="#leaf" x="14" y="66" width="18" height="27"/><use href="#leaf" x="64" y="18" width="16" height="24" transform="rotate(40 72 30)"/></g><use href="#salmon" x="14" y="36" width="72" height="34" transform="rotate(24 50 53)"/><text x="50" y="107" text-anchor="middle" font-size="13" fill="#fff" font-family="Kalam">Colombia</text></svg>
+<svg id="mark" viewBox="0 0 180 90" fill="none" stroke="#22303f" stroke-width="2" opacity=".72"><circle cx="46" cy="45" r="40"/><circle cx="46" cy="45" r="27"/><path d="M90 22q15-9 30 0t30 0 28 0M90 38q15-9 30 0t30 0 28 0M90 54q15-9 30 0t30 0 28 0M90 70q15-9 30 0t30 0 28 0"/><g fill="#22303f" stroke="none" font-family="Kalam" text-anchor="middle"><text x="46" y="44" font-size="14">DIC</text><text x="46" y="59" font-size="14">2026</text></g></svg>
+</button>
+<div id="back" class="face" hidden>
+<div class="in"></div><div id="slip"></div>
+<svg viewBox="0 0 300 200" preserveAspectRatio="none" style="z-index:2"><path d="M0 4 158 108 0 200ZM300 4 142 108 300 200Z" fill="#f6e6cd"/><path d="M0 200 138 100q12-8 24 0L300 200Z" fill="#fdf3e3"/></svg>
+<div id="flap"><svg viewBox="0 0 300 124" preserveAspectRatio="none"><path d="M4 0H296q4 0 2 4L164 116q-14 10-28 0L2 4Q0 0 4 0Z" fill="#fff8ea" stroke="#e5cfae"/></svg><svg class="lin" viewBox="0 0 300 124" preserveAspectRatio="none"><path d="M4 124H296q4 0 2-4L164 8q-14-10-28 0L2 120q-2 4 2 4Z" fill="#fff8ea"/><path d="M22 124H278L160 18q-10-8-20 0Z" fill="#e4573d"/></svg></div>
+<button id="seal" aria-label="Romper el sello y abrir la carta"><svg viewBox="0 0 100 100"><defs><clipPath id="cl"><path d="M-10-10H54L46 22 56 42 44 62 53 80 48 112H-10Z"/></clipPath><clipPath id="cr"><path d="M110-10H54L46 22 56 42 44 62 53 80 48 112H110Z"/></clipPath><g id="wax"><path d="M50 3q17-3 26 10 17 5 17 22 10 15 0 30-2 18-20 21-12 14-28 8-18 4-27-11Q1 75 5 57-3 41 8 28 11 9 29 10 39 0 50 3Z" fill="#a82a22"/><circle cx="50" cy="49" r="33" fill="#c93a2e"/><path d="M50 16a33 33 0 0 1 33 33" fill="none" stroke="#f08a78" stroke-width="3" stroke-linecap="round"/><path d="M33 66V33L50 53 67 33V66" fill="none" stroke="#8b1d18" stroke-width="7" stroke-linecap="round"/></g></defs><g class="l"><use href="#wax" clip-path="url(#cl)"/></g><g class="r"><use href="#wax" clip-path="url(#cr)"/></g></svg></button>
+</div>
+</div>
+<div id="fold" hidden><div class="m"></div><div class="b"></div><div class="t"></div></div>
+<div id="tip" aria-live="polite"></div>
+</section>
+
+<section id="street" class="scene" aria-label="Llega el cartero">
+<svg viewBox="0 0 1200 900" preserveAspectRatio="xMidYMax slice">
+<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#f7906f"/><stop offset="1" stop-color="#ffdcae"/></linearGradient><linearGradient id="gl" x2="1" y2="1"><stop stop-color="#ffe9a8"/><stop offset="1" stop-color="#ffc35e"/></linearGradient></defs>
+<path fill="url(#sky)" d="M0 0H1200V700H0Z"/><circle cx="880" cy="270" r="62" fill="#fff1cf"/>
+<g fill="#ffe8d0"><path d="M90 230q10-34 48-28 20-34 58-14 40-6 42 42Z"/><path d="M560 150q12-30 46-24 22-28 54-8 34-2 36 32Z"/></g>
+<path d="M0 480Q130 340 270 420T560 330 860 400 1200 320V700H0Z" fill="#c97f7b"/>
+<path d="M0 560Q170 420 340 500T760 440 1200 500V700H0Z" fill="#5d7f7c"/>
+<path d="M0 620Q160 530 330 590T900 560 1200 590V720H0Z" fill="#3c6a62"/>
+<g fill="#2b5650"><path d="M130 660V560h12v100Z"/><circle cx="136" cy="530" r="58"/><circle cx="92" cy="566" r="40"/><circle cx="182" cy="562" r="42"/><path d="M1040 660V540h14v120Z"/><circle cx="1047" cy="506" r="66"/><circle cx="1000" cy="550" r="44"/><circle cx="1098" cy="552" r="46"/></g>
+<path d="M290 380H910V664H290Z" fill="#fff6e6"/><path d="M290 380H910V404H290Z" fill="#d9c0a4"/>
+<path d="M290 596H910V664H290Z" fill="#2f6f9f"/><g id="tiles"></g>
+<path d="M255 384 330 288H870L945 384Z" fill="#c4512f"/><path id="roof" stroke="#a03d22" stroke-width="5" fill="none"/><path d="M255 378H945V390H255Z" fill="#8e341d"/>
+<g id="cafe"><path d="M424 296H776V368H424Z" fill="#8e341d"/><path d="M431 303H769V361H431Z" fill="#fff6e6"/><text x="600" y="348" text-anchor="middle" font-family="Caveat,cursive" font-weight="600" font-size="47" fill="#8e341d">Café Las Mironas</text></g>
+<path d="M430 440H540V664H430Z" fill="#8e341d"/><path d="M440 450H530V664H440Z" fill="#e4573d"/><path d="M452 464H480V540H452ZM490 464H518V540H490ZM452 556H480V646H452ZM490 556H518V646H490Z" fill="#c4402b"/><circle cx="521" cy="560" r="5" fill="#ffd15c"/>
+<path d="M578 444H672V556H578Z" fill="#2f6f9f"/><path d="M586 452H664V548H586Z" fill="url(#gl)"/>
+<g><path d="M587 548V510q-3-34 18-34t18 34v38Z" fill="#4a2a1c"/><circle cx="605" cy="506" r="14" fill="#e0a67e"/><path d="M591 503q3-17 15-17 11 0 13 15-14-2-18-8-3 8-10 10Z" fill="#4a2a1c"/><path d="M628 548V514q-1-32 17-32t18 32v34Z" fill="#a8482a"/><circle cx="645" cy="512" r="14" fill="#f0c4a0"/><path d="M631 509q2-17 14-17 12 0 14 17-6-8-14-9-8 1-14 9Z" fill="#a8482a"/><g fill="#fff"><circle cx="600" cy="507" r="4.500"/><circle cx="611" cy="507" r="4.500"/><circle cx="640" cy="513" r="4.500"/><circle cx="651" cy="513" r="4.500"/></g><g id="eyes" fill="#22303f"><circle cx="600" cy="507" r="2.400"/><circle cx="611" cy="507" r="2.400"/><circle cx="640" cy="513" r="2.400"/><circle cx="651" cy="513" r="2.400"/></g></g><path d="M625 452V548" stroke="#2f6f9f" stroke-width="6"/><path d="M572 556H678V578H572Z" fill="#8e341d"/><g fill="#e4573d"><circle cx="586" cy="548" r="10"/><circle cx="608" cy="551" r="9"/><circle cx="632" cy="547" r="11"/><circle cx="660" cy="550" r="10"/></g>
+<path d="M330 444H400V556H330Z" fill="#2f6f9f"/><path d="M337 451H393V549H337Z" fill="url(#gl)"/><path d="M365 451V549" stroke="#2f6f9f" stroke-width="6"/>
+<g id="awn"></g><path d="M0 660H1200V716H0Z" fill="#e8cdb0"/><path d="M0 710H1200V724H0Z" fill="#b08d74"/><path d="M0 724H1200V900H0Z" fill="#5a4a5c"/><path d="M0 758H1200" stroke="#f3d9b5" stroke-width="7" stroke-dasharray="70 50"/>
+<g><ellipse cx="368" cy="704" rx="66" ry="7" fill="#b08d74"/><path d="M368 630V700M344 702H392" stroke="#22303f" stroke-width="7"/><path d="M316 622H420V632H316Z" fill="#e4573d"/><path d="M334 600h24v14q0 8-12 8t-12-8ZM380 600h24v14q0 8-12 8t-12-8Z" fill="#fff"/><path d="M358 604q9 0 7 7t-9 4M404 604q9 0 7 7t-9 4" fill="none" stroke="#fff" stroke-width="3"/><path d="M342 592q-5-7 1-12t0-12M388 592q-5-7 1-12t0-12" fill="none" stroke="#fff" stroke-width="3" opacity=".8"/></g>
+<ellipse cx="748" cy="704" rx="56" ry="8" fill="#b08d74"/>
+<g id="box"><path d="M738 580H756V704H738Z" fill="#6b4a33"/><path d="M690 588V536a34 34 0 0 1 34-34H776a34 34 0 0 1 26 34V588Z" fill="#1c5f7a"/><path d="M690 588V536a28 34 0 0 1 56 0V588Z" fill="#2f86a6"/><path d="M700 538H736V546H700Z" fill="#0e3340"/><circle cx="718" cy="566" r="4" fill="#ffd15c"/><g id="flag"><path d="M778 494H784V552H778Z" fill="#8b1d18"/><path d="M784 494H808V514H784Z" fill="#e4573d"/></g></g>
+<g id="man" stroke-linecap="round" stroke-linejoin="round" fill="none"><ellipse cy="2" rx="130" ry="9" fill="#0003"/>
+<path id="lb" stroke="#3f6d94" stroke-width="19"/><path id="sb" stroke="#22303f" stroke-width="13"/>
+<g stroke="#22303f" stroke-width="7"><g class="w" transform="translate(-75 -48)"><circle r="45"/><path stroke-width="2" d="M-44 0H44M0-44V44M-31-31 31 31M31-31-31 31"/></g><g class="w" transform="translate(75 -48)"><circle r="45"/><path stroke-width="2" d="M-44 0H44M0-44V44M-31-31 31 31M31-31-31 31"/></g></g>
+<path d="M-75-48-5-48 52-122-32-118ZM-5-48-35-132M75-48 48-140M48-140 64-150" stroke="#ffc43d" stroke-width="8"/><path d="M-52-134H-18" stroke="#22303f" stroke-width="11"/><path id="crank" stroke="#22303f" stroke-width="6"/>
+<path id="lf" stroke="#5d8fb8" stroke-width="20"/><path id="cf" stroke="#e3ab84" stroke-width="13"/><path id="hf" stroke="#b9d3e6" stroke-width="22" stroke-linecap="butt"/><path id="sf" stroke="#22303f" stroke-width="13"/>
+<path d="M-108-150h58v54h-58Z" fill="#a8662c" stroke="#7b4519" stroke-width="4"/><path d="M-100-152l8-22 34 8-4 16Z" fill="#fff" stroke="#e5cfae" stroke-width="2"/><path d="M-108-150h58l-8 26h-42Z" fill="#c27b39"/>
+<path d="M-33-146Q-34-196 0-222" stroke="#fbf7ee" stroke-width="46"/><path d="M-50-150-6-214" stroke="#a8662c" stroke-width="7"/><path d="M12-208l5 5-5 5" stroke="#c9442f" stroke-width="4"/>
+<path d="M4-232V-250" stroke="#c98a64" stroke-width="18"/>
+<path d="M-18-282Q-20-312 14-312 46-311 45-280L44-262Q40-236 18-234-14-236-18-264Z" fill="#e3ab84"/>
+<path d="M-19-262V-290Q-14-314 14-312L4-288Q-4-282-5-268Z" fill="#2c1c15"/>
+<path d="M-8-276Q-5-264 2-260 10-264 20-263 32-265 45-262 44-228 20-224-6-226-11-254Z" fill="#3a241a"/>
+<path d="M13-254Q26-250 38-255 36-241 25-241 15-242 13-254Z" fill="#fff" stroke="#8b3a2c" stroke-width="2"/>
+<ellipse cx="-9" cy="-270" rx="6" ry="9" fill="#d99b74"/><path d="M-10-274q4 3 1 8" stroke="#b97850" stroke-width="2"/>
+<g fill="#22303f"><circle cx="17" cy="-277" r="3.200"/><circle cx="36" cy="-277" r="3.200"/></g><path d="M10-286q7-4 13-1M31-287q6-3 11 1" stroke="#2c1c15" stroke-width="4"/><path d="M28-276q6 7 0 9" stroke="#b97850" stroke-width="2.500"/>
+<path d="M-20-293Q-22-326 14-327 48-326 47-295Q20-303-20-293Z" fill="#17324f"/><path d="M14-300Q46-304 66-290 48-292 16-293Z" fill="#0e2238"/><circle cx="28" cy="-312" r="5" fill="#ffc43d"/>
+<g id="mail"><path d="M-6-15H36V13H-6Z" fill="#fdf3e3" stroke="#e4573d" stroke-width="2"/><path d="M-6-15 15 2 36-15" stroke="#d3b78f" stroke-width="2"/></g><path id="arm" stroke="#e3ab84" stroke-width="15"/><g id="tat" stroke="#2f3b45" stroke-width="2.500"><path d="M8-5q6 10 12 0t12 1M10 5q5-7 10 0t11-1M18-5v9"/></g><path id="slv" stroke="#ece5d6" stroke-width="24"/><circle id="hand" r="9" fill="#e3ab84"/></g>
+</svg>
+<button id="say" class="pill" disabled aria-live="polite">Ahí viene el cartero…</button>
+</section>
+
+<script>{
+const $=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion:reduce)').matches,wait=t=>new Promise(r=>setTimeout(r,t));
+$('tiles').innerHTML=[...Array(20)].map((_,i)=>`<path d="M${306+i*31} 630l10-16 10 16-10 16Z" fill="${['#ffd15c','#f47e62','#fff6e6'][i%3]}"/>`).join('');
+$('awn').innerHTML=[...Array(9)].map((_,i)=>`<path d="M${420+i*30} 406h30v32a15 13 0 0 1-30 0Z" fill="${i%2?'#fff6e6':'#e4573d'}"/>`).join('');
+$('roof').setAttribute('d',[...Array(22)].map((_,i)=>`M${345+i*24.3} 290L${275+i*31} 382`).join(''));
+$('river').insertAdjacentHTML('afterbegin',[4,17,30,46,60,74,88,95,10,68].map((x,i)=>`<svg class="leaf" style="left:${x}%;top:0;width:${34+i%4*11}px;height:${51+i%4*16}px;color:${['#e2a13b','#b9682f','#d98a3a','#8f5a33'][i%4]};animation-duration:${38+i*5}s;animation-delay:${-i*17-6}s"><use href="#leaf"/></svg>`).join(''));
+
+// sonidos breves, solo después de un toque
+let ac;
+const noise=(dur,freq,vol,at=0)=>{try{ac??=new AudioContext();ac.resume();const n=ac.sampleRate*dur|0,b=ac.createBuffer(1,n,ac.sampleRate),d=b.getChannelData(0);let g=0;for(let i=0;i<n;i++){if(i%300===0)g=.3+Math.random()*.7;d[i]=(Math.random()*2-1)*g*Math.sin(Math.PI*i/n)}
+const s=ac.createBufferSource(),f=ac.createBiquadFilter(),v=ac.createGain();s.buffer=b;f.type='bandpass';f.frequency.value=freq;f.Q.value=.7;v.gain.value=vol;s.connect(f).connect(v).connect(ac.destination);s.start(ac.currentTime+at)}catch{}};
+const paper=(d=.4)=>noise(d,3200,.22),knock=()=>{noise(.07,700,.9);noise(.05,1500,.6,.09)};
+
+// cartero
+const limb=(a,b,l1,l2,s)=>{const dx=b[0]-a[0],dy=b[1]-a[1],d=Math.min(Math.hypot(dx,dy),l1+l2-.1),q=Math.atan2(dy,dx)+s*Math.acos((l1*l1+d*d-l2*l2)/(2*l1*d));return[a[0]+l1*Math.cos(q),a[1]+l1*Math.sin(q)]};
+const P=(...p)=>'M'+p.map(v=>v.join(' ')).join('L');
+const pose=(x,r)=>{ $('man').setAttribute('transform',`translate(${x} 806)`);
+ const c=x/38,feet=[c,c+Math.PI].map(t=>[-5+20*Math.cos(t),-46+20*Math.sin(t)]);
+ [['lf','sf'],['lb','sb']].forEach(([t,s],i)=>{const h=[-30,-140],k=limb(h,feet[i],58,58,-1);const m=q=>[k[0]+(feet[i][0]-k[0])*q,k[1]+(feet[i][1]-k[1])*q];$(t).setAttribute('d',P(h,k,m(i?1:.55)));if(!i){$('cf').setAttribute('d',P(m(.6),feet[0]));$('hf').setAttribute('d',P(m(.58),m(.74)))}$(s).setAttribute('d',P(feet[i],[feet[i][0]+15,feet[i][1]+2]))});
+ $('crank').setAttribute('d',P(...feet));
+ document.querySelectorAll('.w').forEach(w=>{w.setAttribute('transform',w.getAttribute('transform').replace(/ rotate.*/,'')+` rotate(${x/45*57.3%360})`)});
+ const a=[4,-216],h=[60+42*r,-152-112*r],e=limb(a,h,54,58,1);$('arm').setAttribute('d',P(a,e,h));$('slv').setAttribute('d',P(a,[a[0]+(e[0]-a[0])*.6,a[1]+(e[1]-a[1])*.6]));$('tat').setAttribute('transform',`translate(${e}) rotate(${Math.atan2(h[1]-e[1],h[0]-e[0])*57.3})`);$('eyes').setAttribute('transform',`translate(${Math.max(-2,Math.min(2,(x-625)/90))} ${Math.abs(x-625)<200?1.5:0})`);$('hand').setAttribute('cx',h[0]);$('hand').setAttribute('cy',h[1]);$('mail').setAttribute('transform',`translate(${h[0]} ${h[1]})`)};
+let ready=false;
+const arrived=()=>{ready=true;$('mail').style.display='none';$('flag').classList.add('up');$('box').classList.add('ready');$('say').disabled=false;$('say').textContent='Te llegó una carta. Sácala del buzón'};
+if(calm){pose(1500,0);arrived()}else{
+ const ease=t=>1-(1-t)**2.2;let t0;pose(-160,0);
+ const tick=n=>{t0??=n;const t=(n-t0)/1000;
+  if(t<4)pose(-160+750*ease(t/4),0);
+  else if(t<5)pose(590,Math.sin((t-4)*Math.PI/2));
+  else if(t<5.9){if(!ready)arrived();pose(590,Math.max(0,1-(t-5.1)/.7)>1?1:Math.max(0,1-(t-5.1)/.7))}
+  else if(t<9.500)pose(590+900*((t-5.9)/3.6)**1.8,0);
+  else return pose(1600,0);
+  requestAnimationFrame(tick)};requestAnimationFrame(tick)}
+
+// sobre
+let busy=false;
+const go=(el,k,ms,easing='ease-in-out')=>{const a=el.animate(k,{duration:calm?1:ms,easing,fill:'forwards'});return a.finished.then(()=>{a.commitStyles();a.cancel()})};
+const show=el=>{el.hidden=false;el.offsetWidth;el.classList.remove('off')},hide=el=>{el.classList.add('off');setTimeout(()=>{if(el.classList.contains('off')&&el.id!=='river')el.hidden=true},750)};
+const act=f=>async()=>{if(busy)return;busy=true;try{await f()}finally{busy=false}};
+const front=()=>{for(const i of['env','flap','slip','fold'])$(i).removeAttribute('style');$('fold').querySelectorAll('div').forEach(d=>d.removeAttribute('style'));$('seal').removeAttribute('style');$('seal').classList.remove('broken');$('front').hidden=false;$('back').hidden=true;$('fold').hidden=true};
+const take=act(async()=>{if(!ready)return;knock();front();$('tip').textContent='Toca el sobre para voltearlo';show($('desk'));hide($('street'));
+ await go($('env'),[{transform:'translateY(40vh) scale(.15) rotate(-14deg)'},{transform:'translateY(-2vh) scale(1.03) rotate(1deg)',offset:.8},{transform:'none'}],1100);$('front').focus({preventScroll:true})});
+$('say').onclick=take;$('box').onclick=take;
+$('front').onclick=act(async()=>{paper(.3);await go($('env'),[{transform:'none'},{transform:'rotateY(90deg)'}],330,'ease-in');$('front').hidden=true;$('back').hidden=false;$('tip').textContent='Rompe el sello';await go($('env'),[{transform:'rotateY(-90deg)'},{transform:'none'}],380,'ease-out');$('seal').focus({preventScroll:true})});
+$('seal').onclick=act(async()=>{const s=$('seal'),e=$('env');$('tip').textContent='';noise(.09,1900,1);noise(.05,900,.8,.05);s.classList.add('broken');await wait(calm?1:600);
+ go(s,[{opacity:1,transform:'none'},{opacity:0,transform:'translateY(60px)'}],450,'ease-in');await wait(calm?1:250);paper(.5);
+ await go($('flap'),[{transform:'none'},{transform:'rotateX(180deg)'}],900);$('flap').style.zIndex=0;$('slip').style.zIndex=1;
+ go(e,[{transform:'none'},{transform:'translateY(24%)'}],1000);paper(.7);await go($('slip'),[{transform:'none'},{transform:'translateY(-78%)'}],1100);
+ const f=$('fold'),[m,b,t]=f.children,h=f.style;f.hidden=false;t.style.transform='rotateX(-180deg)';b.style.transform='rotateX(180deg)';
+ const r=$('slip').getBoundingClientRect();const y=r.top+r.height/2-innerHeight/2;h.transform=`translateY(${y}px)`;$('slip').style.opacity=0;
+ go(e,[{transform:'translateY(24%)',opacity:1},{transform:'translateY(70vh)',opacity:0}],800,'ease-in');await go(f,[{transform:`translateY(${y}px)`},{transform:`scale(${Math.min(1,innerHeight*.86/(3*f.offsetHeight))})`}],800);
+ paper(.5);await go(t,[{transform:'rotateX(-180deg)'},{transform:'rotateX(0deg)'}],800);paper(.5);await go(b,[{transform:'rotateX(180deg)'},{transform:'rotateX(0deg)'}],800);
+ $('read').hidden=false;$('read').scrollTop=0;show($('read'));hide($('desk'));$('read').focus({preventScroll:true})});
+$('keep').onclick=act(async()=>{paper(.6);hide($('read'));await wait(calm?1:500);front();$('tip').textContent='Toca el sobre para voltearlo';show($('desk'));await go($('env'),[{transform:'translateY(60vh)'},{transform:'none'}],800,'ease-out')});
+}</script>
+</body></html>
